@@ -1,5 +1,34 @@
 # MHL Verify Changelog
 
+## 2.7.0 (1) — 2026-11-28
+
+### Another app can open a comparison: `mhlverify://compare`
+
+MHL Verify could compare two manifests only from its own **Compare…** button. Opening two
+files with it from another app (Open With, or CopyTrust's Tools menu) loaded both into the
+reader's Open Files list, so the comparison CopyTrust's operators wanted — the same card on two
+destinations, or a card's own manifest against the copy's — still meant finding both files again
+in two pickers.
+
+- **New link:** `mhlverify://compare?left=<path>&right=<path>`. The app opens the compare sheet
+  with Side A and Side B filled and runs the comparison at once, as if both had been picked and
+  **Compare** pressed. Declared in `App/Info.plist` (`CFBundleURLTypes`), handled by
+  `DefaultHandlerStore.handleCompareURL(_:)`; the picker takes the request in
+  `ComparePickerView.takePendingCompare()`, also when the sheet is already open.
+- **Only local `.mhl` paths are accepted.** Both values must be absolute paths ending in `.mhl`;
+  anything else is ignored with a status message, never guessed at. A file that cannot be read
+  stays in its slot with the reason, as a picked one does.
+- **Paths are decoded as RFC 3986 query values.** A `+` is a plus sign, not a space: a sender must
+  percent-encode spaces (`%20`). Found in testing, where a form-style encoder sent `+` for spaces
+  and both slots reported "no such file". CopyTrust encodes everything outside unreserved
+  characters, `+` included.
+- Every other URL opened with the app (a `.mhl` file) behaves as before.
+- Checked by hand: the link from a shell opened the comparison of two sample manifests with both
+  sides filled ("Manifests Differ: 1 only on the right", which is right for that pair). No
+  automated test target exists for the app.
+- CopyTrust 3.0.8 build 85 uses it from **Tools ▸ Compare Two MHLs in MHL Verify**, and offers an
+  older MHL Verify the two files to read instead, after checking this app's Info.plist for the link.
+
 ## 2.6.0 (1) — 2026-08-08
 
 ### A verdict, so an expected difference does not read as a failure

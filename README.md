@@ -6,7 +6,7 @@ It started as a default-handler utility, but the current app is an MHL reader an
 
 ## Downloads
 
-**Latest: MHL Verify 2.6.0** — [download](https://github.com/macvfx/MHL-Verify/releases/latest).
+**Latest: MHL Verify 2.7.0** — [download](https://github.com/macvfx/MHL-Verify/releases/latest).
 Signed, notarized and universal (Apple silicon and Intel); requires macOS 14 or later.
 
 Releases here carry the two parts of MHL Verify:
@@ -31,6 +31,7 @@ and the 2.5.1 package remains current.
 - Review a single MHL in the reader
 - **Verify** the files listed in an MHL — re-hash them from disk and compare against the recorded digests (new in 2.5.1)
 - Compare two MHL files side by side, **including files on two different volumes** — `Side A` and `Side B` are picked separately (new in 2.6.0)
+- **Another app can open a comparison** (new in 2.7.0): `mhlverify://compare?left=<path>&right=<path>` opens Compare with both sides filled; CopyTrust's Tools ▸ Compare Two MHLs in MHL Verify uses it
 - **A verdict on every comparison** (new in 2.6.0): match, timing-differs-only, different-layout, or differs
 - Export the active MHL as JSON, Markdown, or RTF
 - Inspect and change the default macOS app for `.mhl`
